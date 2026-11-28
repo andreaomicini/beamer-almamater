@@ -113,6 +113,13 @@ for f in "$dir"/*.tex "$dir"/*.sty; do
 	perl -pi -e 's{\{([^{}%#\\]+)/(#[1-9][^{}/%\\]*)\}}{ -d $1 ? "{$2}" : $& }ge' "$f"
 done
 
+## \animategraphics takes a file-name PREFIX, not a file ({img/s3-nlp/gifs/cnn_text/cnn_text-}{0}{123}): the frames are
+## among the files read, so the prefix loses its folder when some file here starts with it (ISE 23·24 S3, 2026-11-28)
+for f in "$dir"/*.tex "$dir"/*.sty; do
+	[ -e "$f" ] || continue
+	perl -pi -e 'BEGIN { $d = shift } s{(\\animategraphics(?:\[[^\]]*\])?\{[^{}]*\}\{)[^{}%#\\]*/([^{}/%#\\]+)\}}{ (() = glob("\Q$d/$2\E*")) ? $1 . $2 . chr(125) : $& }ge' "$dir" "$f"
+done
+
 ## check: a plain build in a copy, no local tree, same warnings and same pages as aux/
 cp -R "$dir" "$work/test"
 (
