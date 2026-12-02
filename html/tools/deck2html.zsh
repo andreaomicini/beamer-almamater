@@ -40,7 +40,10 @@ done
 # altfix.py; what Beamer's background templates draw is marked as decoration
 # a picture begun between paragraphs gets its marker inside it: on the vertical list it moved what follows (SMA-LS 08·09 S1a p. 43, 2026-11-04)
 # \transparent (transparent.sty, pdfTeX only) would print its argument in DVI: harmless if undefined
+# \pdfsavepos measures y from \pdfpageheight, which in DVI mode stays A4: every [remember picture] node landed 572 pt
+# above a Beamer page, off it (AOC 09·10 C5 callouts, 2026-12-02); the page's own size puts them back
 cat > tex/__dvi.tex <<EOF
+\\AtBeginDocument{\\pdfpageheight=\\paperheight \\pdfpagewidth=\\paperwidth}
 \\def\\pgfsysdriver{pgfsys-dvisvgm.def}
 \\PassOptionsToPackage{dvisvgm}{graphicx}
 \\PassOptionsToPackage{dvisvgm}{xcolor}

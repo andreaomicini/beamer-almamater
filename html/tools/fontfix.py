@@ -18,7 +18,7 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 out = {}
 for fam, data in json.load(sys.stdin).items():
     raw = base64.b64decode(data.split(',', 1)[1])
-    f = TTFont(io.BytesIO(raw))
+    f = TTFont(io.BytesIO(raw), recalcTimestamp=False)
     cps = []
     for t in f['cmap'].tables:
         if not t.isUnicode():
