@@ -14,7 +14,7 @@
 %% `% decision:` marks a name whose forms in use print differently: the line is the
 %% majority form until Andrea chooses; the other forms are listed.
 %%
-\ProvidesPackage{names}[2026/11/10 The canonical vocabulary -- beamer-almamater/check]
+\ProvidesPackage{names}[2026/12/02 The canonical vocabulary -- beamer-almamater/check]
 
 \RequirePackage{acro}
 \addtobeamertemplate{background}{\acresetall}{}  % Beamer only: first use expands once per frame
@@ -25,6 +25,7 @@
 
 \DeclareAcronym{aamas}{short = {AAMAS}, long = {Autonomous Agents and Multi-Agent Systems}, pdfstring = {AAMAS}}
 \DeclareAcronym{acl}{short = {\ensuremath{\mathcal{ACL}}}, long = {\ensuremath{\mathcal{A}}gent \ensuremath{\mathcal{C}}ommunication \ensuremath{\mathcal{L}}anguage}, pdfstring = {ACL}}
+\DeclareAcronym{adelfe}{short = {ADELFE}, long = {Atelier de Développement de Logiciels à Fonctionnalité Émergente}, pdfstring = {ADELFE}}  % added (Andrea, 2026-12-02): reused across the AOSE decks, plain as written
 \DeclareAcronym{adt}{short = {ADT}, long = {algebraic data type}, pdfstring = {ADT}}
 \DeclareAcronym{aea}{short = {\textsf{A\&A}}, long = {\textsf{A}gents \textsf{\&} \textsf{A}rtefacts}, pdfstring = {AeA}}  % decided (Andrea, 2026-11-08): \textsf, never \textsc; not {\sc A\&A}, \textsc{A\&A} [5]
 \DeclareAcronym{agot}{short = {AGoT}, long = {Agentic Graph of Thoughts}, pdfstring = {AGoT}}
@@ -40,6 +41,7 @@
 \DeclareAcronym{bn}{short = {BN}, long = {Bayesian network}, pdfstring = {BN}}
 \DeclareAcronym{cartago}{short = {\textsf{CArtAgO}}, long = {\textsf{C}artesian \textsf{A}rtifacts for \textsf{A}gents \textsf{O}riented programming}, pdfstring = {CArtAgO}}  % also, printing the same: {\sc …}/{\sf …} for \textsc/\textsf [2]
 \DeclareAcronym{clp}{short = {CLP}, long = {constraint logic programming}, pdfstring = {CLP}}
+\DeclareAcronym{cmmi}{short = {CMMI}, long = {Capability Maturity Model Integration}, pdfstring = {CMMI}}  % added (Andrea, 2026-12-02): reused across the AOSE decks, plain as written
 \DeclareAcronym{cnf}{short = {CNF}, long = {clausal normal form}, pdfstring = {CNF}}
 \DeclareAcronym{cop}{short = {COP}, long = {constraint optimisation problem}, pdfstring = {COP}}
 \DeclareAcronym{cot}{short = {CoT}, long = {Chain-of-Thought}, pdfstring = {CoT}}
@@ -90,6 +92,7 @@
 \DeclareAcronym{omg}{short = {OMG}, long = {{O}bject {M}anagement {G}roup}, pdfstring = {OMG}}
 \DeclareAcronym{oop}{short = {OOP}, long = {object-oriented programming}, pdfstring = {OOP}}
 \DeclareAcronym{pal}{short = {PAL}, long = {program-aided language model}, pdfstring = {PAL}}
+\DeclareAcronym{passi}{short = {PASSI}, long = {Process for Agent Societies Specification and Implementation}, pdfstring = {PASSI}}  % added (Andrea, 2026-12-02): reused across the AOSE decks, plain as written
 \DeclareAcronym{pddl}{short = {PDDL}, long = {Planning Domain Definition Language}}
 \DeclareAcronym{problp}{short = {PLP}, long = {probabilistic logic programming}, pdfstring = {PLP}}
 \DeclareAcronym{pomdp}{short = {POMDP}, long = {partially observable Markov decision process}, pdfstring = {POMDP}}
@@ -98,6 +101,7 @@
 \DeclareAcronym{respect}{short = {\textsf{{R}e{S}pec{T}}}, long = {\textsf{R}eaction \textsf{Spec}ification \textsf{T}uples}, pdfstring = {ReSpecT}}  % also, printing the same: {\sc …}/{\sf …} for \textsc/\textsf [2]
 \DeclareAcronym{rest}{short = {ReST}, long = {{Re}presentational {S}tate {T}ransfer}, pdfstring = {ReST}}
 \DeclareAcronym{sld}{short = {SLD}, long = {Linear resolution for Definite clauses with Selection function}, pdfstring = {SLD}}
+\DeclareAcronym{spem}{short = {SPEM}, long = {Software \& Systems Process Engineering Meta-Model}, pdfstring = {SPEM}}  % added (Andrea, 2026-12-02): reused across the AOSE decks, plain as written
 \DeclareAcronym{strips}{short = {STRIPS}, long = {Stanford Research Institute Problem Solver}}
 \DeclareAcronym{tot}{short = {ToT}, long = {Tree-of-Thoughts}, pdfstring = {ToT}}
 \DeclareAcronym{tsp}{short = {TSP}, long = {travelling salesperson problem}, pdfstring = {TSP}}
@@ -147,14 +151,17 @@
 \newcommand{\exat}{{eXAT}}
 \newcommand{\fipa}{\acs*{fipa}}  % one definition, the acronym's short form, not counted as a first use (Andrea, 2026-11-08); was {FIPA}
 \newcommand{\flatzinc}{{F}lat{Z}inc}
+\newcommand{\gaia}{Gaia}  % added (Andrea, 2026-12-02): reused across the AOSE decks, plain as written
 \newcommand{\gammamodel}{Gamma}
 \newcommand{\gecode}{{Gecode}}
 \newcommand{\generativeagents}{{Generative Agents}}
 \newcommand{\geolinda}{{\textsc{GeoLinda}}}  % also, printing the same: {\sc GeoLinda} [6]
 \newcommand{\gprolog}{{GNU} {P}rolog}
 \newcommand{\hedera}{{Hedera Hashgraph}}
+\newcommand{\ingenias}{INGENIAS}  % added (Andrea, 2026-12-02): reused across the AOSE decks, plain as written
 \newcommand{\iotadlt}{{IOTA}}
 \newcommand{\jacamo}{{\textsf{JaCaMo}}}  % also, printing the same: {\sf JaCaMo} [9]
+\newcommand{\jack}{JACK}  % added (Andrea, 2026-12-02): reused across the AOSE decks, plain as written
 \newcommand{\jason}{\textit{Jason}}  % decided (Andrea, 2026-11-03): plain italic, as {\bf\it {J}ason} [7] prints (its \bf is undone by \it); not \textbf{\textit{J}ason} [1]
 \newcommand{\jedi}{{JEDI}}
 \newcommand{\klaim}{{\textsc{{K}laim}}}  % also, printing the same: {\sc{K}laim} [6]
@@ -178,6 +185,7 @@
 \newcommand{\problog}{{P}rob{L}og}
 \newcommand{\prode}{{PRoDe}}
 \newcommand{\prolog}{{P}rolog}
+\newcommand{\prometheus}{Prometheus}  % added (Andrea, 2026-12-02): reused across the AOSE decks, plain as written
 \newcommand{\prs}{{PRS}}
 \newcommand{\react}{{ReAct}}
 \newcommand{\respect}{\acs*{respect}}  % one definition, the acronym's short form, not counted as a first use (Andrea, 2026-11-08); was {\textsf{{R}e{S}pec{T}}}
@@ -206,6 +214,7 @@
 \newcommand{\toolllm}{{ToolLLM}}
 \newcommand{\tota}{{TOTA}}
 \newcommand{\tpkt}{{{\textsf{2}P-\textsc{Kt}}}}
+\newcommand{\tropos}{Tropos}  % added (Andrea, 2026-12-02): reused across the AOSE decks, plain as written
 \newcommand{\tucson}{\acs*{tucson}}  % one definition, the acronym's short form, not counted as a first use (Andrea, 2026-11-08); was \mbox{\textsf{{T}u{CS}o{N}}}
 \newcommand{\tuprolog}{{\textsf{tu}\prolog}}  % decided (Andrea, 2026-11-08): tu in sans serif, Prolog in the text font; not \textsf{tu}\textrm{{P}rolog}, \mbox{{tu}\sf{{P}rolog}} [3], {{tu}\sf{{P}rolog}} [2]
 \newcommand{\typeonedm}{Type~1 DM}
