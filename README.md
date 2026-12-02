@@ -76,12 +76,14 @@ Distribuiti L-A* decks of 2007/2008 (`…/2007:2008/SD-LA/slides/`) and of
 2008/2009 (`…/2008:2009/SD-L/slides/`) load. Tags `cesena-sd-2008` and
 `cesena-sd-2009`; one archive copy of each, identical.
 
-`beamerthemeCesenaSD2010.sty` (file date 2007-10-03): the same bytes again, loaded by
-the *Sistemi Distribuiti L* decks of 2009/2010 (`…/2009:2010/SD L/slides/`). Tag
-`cesena-sd-2010`.
+`beamerthemeCesenaSD2010.sty` (file date 2007-10-03): the same bytes again,
+loaded by the *Sistemi Distribuiti L* decks of 2009/2010
+(`…/2009:2010/SD L/slides/`). Tag `cesena-sd-2010`.
 
-`beamerthemeICTTN2007.sty` (file date 2006-10-08): the same bytes as CesenaSMA2006, its RCS
-header still naming it; only the file name changed, which the decks of the PhD course *Advanced
-Topics in Agent-Oriented Computing* (ICT International Doctorate School, Trento, 2007;
-`…/2006:2007/ATAOC-Trento/sources/`) load, beside the same `beamerouterthemesmoothbarsinfolines.sty`.
-Tag `cesena-icttn-2007`; two archive copies, identical.
+`beamerthemeICTTN2007.sty` (file date 2006-10-08): the same bytes as
+CesenaSMA2006, its RCS header still naming it; only the file name changed, which
+the decks of the PhD course *Advanced Topics in Agent-Oriented Computing* (ICT
+International Doctorate School, Trento, 2007;
+`…/2006:2007/ATAOC-Trento/sources/`) load, beside the same
+`beamerouterthemesmoothbarsinfolines.sty`. Tag `cesena-icttn-2007`; two archive
+copies, identical.
