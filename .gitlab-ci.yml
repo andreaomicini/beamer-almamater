@@ -97,3 +97,19 @@ impact-test:
     - python3 ci/test/impact-bst-test.py
     - python3 ci/test/impact-option-test.py
     - python3 ci/test/impact-paths-test.py
+
+# Checks the shared bibliography (bib/apice.bib, bib/pool.bib) on every push to main that changes it (2026-12-04: a push
+# touching bib/ ran no job): BibTeX reads both files whole with the style's .bst (ci/bib-check.sh). It needs no APICe
+# and no network: the style and its bibliography are usable by anyone.
+bib:
+  image: texlive/texlive:latest
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+      when: never
+    - changes:
+        - bib/**/*
+        - "*.bst"
+        - ci/bib-check.sh
+        - .gitlab-ci.yml
+  script:
+    - sh ci/bib-check.sh
