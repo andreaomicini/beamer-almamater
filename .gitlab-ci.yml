@@ -82,7 +82,8 @@ urls:
 # (an entry type, as @courseproject) rebuilds no deck, any other change does (ci/test/impact-bst-test.py).
 # Since 2026-11-14 also its .sty rules: version lines alone are no change, a new class option counts only for the decks
 # naming it (ci/test/impact-option-test.py). Since 2026-11-15 file names kept whole (ci/test/impact-paths-test.py), which
-# runs git: the image has none, and the job failed from then until git was added here (2026-11-27).
+# runs git: the image has none, and the job failed from then until git was added here (2026-11-27). Since 2026-12-04 the
+# acronym rule (ci/test/impact-acronym-test.py): a \DeclareAcronym only added counts for the decks using it.
 impact-test:
   image: python:3-alpine
   rules:
@@ -97,6 +98,7 @@ impact-test:
     - python3 ci/test/impact-bst-test.py
     - python3 ci/test/impact-option-test.py
     - python3 ci/test/impact-paths-test.py
+    - python3 ci/test/impact-acronym-test.py
 
 # Checks the shared bibliography (bib/apice.bib, bib/pool.bib) on every push to main that changes it (2026-12-04: a push
 # touching bib/ ran no job): BibTeX reads both files whole with the style's .bst (ci/bib-check.sh). It needs no APICe

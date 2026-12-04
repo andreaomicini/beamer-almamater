@@ -14,7 +14,9 @@ built when something it reads changed, and only then.
   using a new name, in their .tex or in a repository file they read (Andrea, 2026-11-10: \\umail must not rebuild
   everything). A .sty change that only adds a class option (its flag, its \\DeclareOption, its own \\if...\\fi
   block) counts only for the decks naming the option in \\documentclass; the style's version lines never count
-  (2026-11-14: bbs must not rebuild everything). A .bst change that only adds FUNCTIONs counts for no deck; one that only
+  (2026-11-14: bbs must not rebuild everything). An added \\DeclareAcronym{x} is a definition too, used by \\ac{x},
+  \\acs*{x}...; and the repository's own .sty files follow the same rule (2026-12-04: a name copied from the canon into
+  sty/names.sty rebuilt every deck of 17 repos). A .bst change that only adds FUNCTIONs counts for no deck; one that only
   changes FUNCTIONs counts for the decks citing an entry of a type that calls a changed one, unless a FUNCTION run for
   every entry is touched (2026-11-27). Its bib/apice.bib is decided entry by entry: the entries whose type or text changes, appears or goes, their crossref children, and the decks citing
   them in bib/cites/<deck>.keys. Its pool.bib never counts: no deck reads it.
@@ -104,7 +106,9 @@ def citing(keys):
 
 
 DEF = re.compile(r'\\(?:(?:new|renew|provide)command\*?|DeclareRobustCommand\*?|(?:New|Renew|Provide|Declare)Document'
-                 r'(?:Command|Environment)|(?:new|renew)environment\*?|g?def)\s*\{?\s*\\?([A-Za-z@]+)\s*\}?')
+                 r'(?:Command|Environment)|(?:new|renew)environment\*?|g?def|(DeclareAcronym))\s*\{?\s*\\?([A-Za-z@]+)\s*\}?')
+# an acronym (acro's \DeclareAcronym{id}{...}) is a definition named acro:<id>, used by \ac{id}, \acs*{id}, \Acl{id}...
+# (2026-12-04: the pd line added to 17 repos' sty/names.sty rebuilt every deck of each)
 
 
 def definitions(text):
@@ -125,8 +129,9 @@ def definitions(text):
                 j = e + 1
             elif k < len(text) and text[k] == '#': j = k + 2
             else: break
-        rest.append(text[i:m.start()]); defs.setdefault(m.group(1), '')
-        defs[m.group(1)] += ' '.join(text[m.start():j].split())
+        name = ('acro:' if m.group(1) else '') + m.group(2)
+        rest.append(text[i:m.start()]); defs.setdefault(name, '')
+        defs[name] += ' '.join(text[m.start():j].split())
         i = j
     rest.append(text[i:])
     return defs, ' '.join(''.join(rest).split())
@@ -268,8 +273,12 @@ def own_bibs():
 def using(names):
     """the decks whose .tex, or a repository file they read, uses one of the names (a command, or an environment)"""
     if not names: return set()
-    pat = re.compile(r'\\(?:' + '|'.join(map(re.escape, names)) + r')(?![A-Za-z@])|\\begin\{(?:'
-                     + '|'.join(map(re.escape, names)) + r')\}')
+    cmds = [n for n in names if not n.startswith('acro:')]; acros = [n[5:] for n in names if n.startswith('acro:')]
+    alts = []
+    if cmds: alts += [r'\\(?:' + '|'.join(map(re.escape, cmds)) + r')(?![A-Za-z@])',
+                      r'\\begin\{(?:' + '|'.join(map(re.escape, cmds)) + r')\}']
+    if acros: alts += [r'\\[Aa]c[a-z]*\*?\s*(?:\[[^\]]*\])?\s*\{(?:' + '|'.join(map(re.escape, acros)) + r')\}']
+    pat = re.compile('|'.join(alts))
     seen, out = {}, set()
     def uses(f):
         if f not in seen:
@@ -357,8 +366,15 @@ def touched(before):
         ch = changed_entries(git('show', f'{base}:{b}'), Path(b).read_text(encoding='utf-8') if Path(b).exists() else '')
         if ch is None: mark(decks(), f'{b}: @preamble changed')
         else: mark(citing(ch), f'cites an entry changed in {b}')
-    # every other file: the decks that read it
+    # every other file: the decks that read it; a repository .sty that only adds definitions (sty/names.sty gaining a
+    # name copied from the canon) counts only for the decks using a new name, as a shared .sty does (2026-12-04)
     files = {c for c in changed if not c.endswith('.bib') and not c.startswith(('deps/', 'bib/cites/')) and c != '.style'}
+    for f in sorted(c for c in files if c.endswith('.sty') and not c.startswith('.style/')):
+        if Path(f).is_symlink() or not Path(f).exists(): continue
+        added = additions(git('show', f'{base}:{f}') or '', Path(f).read_text(encoding='utf-8'))
+        if added is None: continue
+        files.discard(f)
+        if added: mark(using(added), f'{f} adds ' + ', '.join(sorted(added)))
     for d in decks():
         f = Path(f'deps/{d}.files')
         if not f.exists():
