@@ -102,14 +102,16 @@ fi
 for s in $(sed -n 's/^\\bibstyle{\(.*\)}$/\1/p' "aux/$deck.aux"); do find_one "$s.bst"; done
 
 ## a file called through a folder is called by name, now that all sit side by side:
-## {img/x} becomes {x} wherever x, with or without its extension, is one of the files here (x may hold spaces);
+## {img/x} becomes {x} wherever x, with or without its extension, is one of the files here (x may hold spaces) and img/x
+## is a file the build read ({is/2} kept, though 2.pdf is here: ISE 22·23 L6, 2026-12-05);
 ## never inside a web address ({https://…/l2-jason} kept, though l2-jason.tex is here: AS 20·21 L2, L3, T4),
 ## nor one written without its scheme ({hub.docker.com/r/bitnami/etcd} kept, though etcd.png is here: DS 23·24 L7),
 ## nor a command line, whose folder part holds a space ({> docker pull bitnami/etcd}, the same slide);
 ## inside a macro, {img/#1} becomes {#1} wherever img/ is a folder of the repository (the check below proves it)
 for f in "$dir"/*.tex "$dir"/*.sty; do
 	[ -e "$f" ] || continue
-	perl -pi -e 'BEGIN { $d = shift } s{\{(?![^{}]*://)(?![\w-]+(?:\.[\w-]+)+/)(?![^{}/]*\s[^{}]*/)[^{}%#\\]*/([^{}/%#\\]+)\}}{ (-e "$d/$1" || (() = glob("\Q$d/$1\E.*"))) ? "{$1}" : $& }ge' "$dir" "$f"
+	perl -pi -e 'BEGIN { $d = shift; $r = shift; open my $h, "<", $r or die; while (<$h>) { chomp; next unless s/^INPUT //; my @c = split m{/}; for my $i (0 .. $#c - 1) { my $t = join "/", @c[$i .. $#c]; $read{$t} = 1; $t =~ s/\.[^.\/]+$//; $read{$t} = 1 } } }
+		s{\{(?![^{}]*://)(?![\w-]+(?:\.[\w-]+)+/)(?![^{}/]*\s[^{}]*/)([^{}%#\\]*/([^{}/%#\\]+))\}}{ my ($all, $p, $n) = ($&, $1, $2); $p =~ s{^(?:\.\.?/)+}{}; ($read{$p} && (-e "$d/$n" || (() = glob("\Q$d/$n\E.*")))) ? "{$n}" : $all }ge' "$dir" "aux/$deck.fls" "$f"
 	perl -pi -e 's{\{([^{}%#\\]+)/(#[1-9][^{}/%\\]*)\}}{ -d $1 ? "{$2}" : $& }ge' "$f"
 done
 
