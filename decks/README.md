@@ -273,7 +273,7 @@ TeXShop runs its typesetting command in the folder holding the `.tex` file, so t
 line in its preferences cannot build these decks: from `tex/`, every relative path in `.latexmkrc`
 misses, and `-auxdir`/`-outdir` would make a second `tex/aux/` and `tex/pdf/`. A custom engine does
 the job, the same for every talk repository: it names no deck, knows only the layout, and reads
-whatever `.latexmkrc` it finds at the root. Put this in `~/Library/TeXShop/Engines/talks.engine` and
+whatever `.latexmkrc` it finds at the root. Put this in TeXShop's engines folder and
 make it executable (courses have `courses.engine`, its twin but for the comments):
 
 ```bash

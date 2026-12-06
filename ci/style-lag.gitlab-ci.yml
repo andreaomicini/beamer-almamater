@@ -2,8 +2,8 @@
 #
 # Every deck or collection using an AMS Beamer style includes this file, so a change to a style shows
 # on every repo still pinned to the old one (Andrea, 2026-10-30: a style change is not done until
-# every repo using it has it; see ~/GitLab/disi/andrea.omicini/CLAUDE.md, "Recovered decks follow
-# every new idea"). In the repo's .gitlab-ci.yml:
+# every repo using it has it: recovered decks follow
+# every new idea). In the repo's .gitlab-ci.yml:
 #
 #   include:
 #     - project: andrea.omicini/beamer-almamater

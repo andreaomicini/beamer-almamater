@@ -27,7 +27,7 @@ listings style is no path and stays as it is (until 2026-10-31 it became `{*}`, 
 
 It writes the archive only if the flat folder, built in a scratch directory with an empty
 `TEXMFHOME` — pdflatex, bibtex, then pdflatex until `.aux` and `.nav` stop changing, since
-beamer's frame total changes them without asking for a rerun — stops on no error, reads nothing from `~/Library/texmf`, warns exactly as
+beamer's frame total changes them without asking for a rerun — stops on no error, reads nothing from the personal TeX tree (`TEXMFHOME`), warns exactly as
 `aux/<deck>.log` does, and gives the same pages as `aux/<deck>.pdf`, pixel for pixel at
 100 dpi. Otherwise it says why and writes nothing.
 

@@ -6,7 +6,7 @@
 
 Run from a course repository's root, after the decks are built. Per deck, in its aux/<deck>.bbl order,
 each cited key's `apice` field in the one bib/<course>.bib, as Publication.<Name> or Talk.<Name> after
-the Publication and Talk XARs (~/APICe/publications/Publication.WebHome.xar, ~/APICe/talks/Talk.WebHome.xar;
+the Publication and Talk XARs (named by $APICE_PUBLICATION_XAR and $APICE_TALK_XAR;
 only their file lists are read). Labels as the deck declares them, \\decklabel{CX}; without one, the house
 style: the deck's file prefix, first letter capital (c8a-soda -> C8a; until 2026-11-08 always so, and DS's CX
 came out Cx). On stderr, every key left out: no `apice` field, or a name in neither XAR.
@@ -24,10 +24,12 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bibimpact import course_bib, decks, parse
 
-XARS = {'Publication': '~/APICe/publications/Publication.WebHome.xar', 'Talk': '~/APICe/talks/Talk.WebHome.xar'}
+XARS = {'Publication': os.environ.get('APICE_PUBLICATION_XAR', ''), 'Talk': os.environ.get('APICE_TALK_XAR', '')}
 
 
 def names(space):
+    if not XARS[space]:
+        sys.exit('deckpubs: set APICE_%s_XAR to the %s XAR to read' % (space.upper(), space))
     xar = zipfile.ZipFile(os.path.expanduser(XARS[space]))
     return {m.group(1) for n in xar.namelist() if (m := re.fullmatch(space + r'/([^/]+)\.xml', n))}
 

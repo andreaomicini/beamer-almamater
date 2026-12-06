@@ -143,7 +143,7 @@ cp -R "$dir" "$work/test"
 			! grep -q 'Rerun to get' "$deck.log"; then break; fi
 	done
 	grep -q '^!' "$deck.log" && die "the flat build stops with an error"
-	grep -q 'Library/texmf' "$deck.fls" && die "the flat build reads ~/Library/texmf"
+	grep -q 'Library/texmf' "$deck.fls" && die "the flat build reads the personal TeX tree (TEXMFHOME)"
 	exit 0
 )
 warns() { grep -E '^(Package|LaTeX|Class).*Warning|Overfull|Underfull' "$1" | sed 's/[0-9.]//g' | sort; }
