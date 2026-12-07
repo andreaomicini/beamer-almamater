@@ -19,7 +19,7 @@
 \newcommand{\stylemajor}{2}
 \newcommand{\styleminor}{1}
 %% \stylepatch is optional: comment the next line out to release as Major.Minor
-\newcommand{\stylepatch}{2}
+\newcommand{\stylepatch}{3}
 \ifdefined\stylepatch
   \newcommand{\styleversion}{\stylemajor.\styleminor.\stylepatch}
 \else
@@ -27,6 +27,8 @@
 \fi
 \typeout{}
 \typeout{\stylename-\styleversion}
+% No pdfTeX notes in the PDF (PTEX.FileName and friends carry file paths); skipped by other engines
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\relax\fi
 %% the style that built this PDF, recorded in the Info dictionary and nowhere
 %% else: no frame shows it, and it survives the file leaving the repository.
 %% Written with the engine primitive, which merges: hyperref's own pdfinfo key
