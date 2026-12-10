@@ -193,3 +193,12 @@ then on two or three other decks where it could show.
   `p2e-dvips.def` needs, whose PostScript specials dvisvgm draws: S4, P1, M2 all under 3% in WebKit
   and Firefox, page counts and `qtree` trees as in the PDF. Decks loading `qtree`: AS P1, S4; IAG M2;
   ISE M8; SA S0.
+- **`\input` inside a `\caption`**, 2026-12-10 (XAI BPER BBS 2023, `\caption{\input{img/lime.tex}}`): the
+  wrapper's caption capture `\protected@edef`s the caption, and LaTeX's `\input` does not expand there:
+  three errors, a page more, every page after it shifted. The capture now runs in a group with `\input` as
+  the primitive `\@@input` and `\everyeof{\noexpand}` (a file may end inside the definition): the caption
+  text read from the file, 0 errors. Blockchain WOA 2018 and AS S3 byte-identical.
+- **A figure input from `img/`**, same deck: dropping `.pdf` from `\includegraphics` ran over `tex/` and
+  `sty/` only, so `img/figure-gridex-partitioning.tex` kept `{img/gridex/1.pdf}` … and went through dvisvgm's
+  PDF route, which names images by object number: the four pictures came out as one. Now every `.tex` and
+  `.sty` of the copy: the four drawn, all pages under 3%.

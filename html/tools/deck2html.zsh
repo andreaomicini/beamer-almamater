@@ -17,8 +17,9 @@ v=$(cat "$deck" $(find sty -name '*.sty' 2>/dev/null) 2>/dev/null | sed 's/%.*//
 # every PDF picture becomes an SVG beside it (pdftocairo: its SVG is already on the crop box, as pdflatex reads a PDF), which PGF and graphicx then prefer: dvisvgm's
 # own PDF route (mutool) names a PDF's images by object number, and two PDFs with an image 4 on the
 # same page swap their pictures
-# a picture named with its .pdf extension would bypass the choice below: the extension goes, in this copy
-find tex sty -name '*.tex' -o -name '*.sty' 2>/dev/null | while read f; do perl -pi -e 's/(\\includegraphics(?:<[^>]*>)?\s*(?:\[(?:[^\]{}]|\{[^{}]*\})*\])?\{[^}]*?)\.pdf\}/$1}/g' "$f"; done
+# a picture named with its .pdf extension would bypass the choice below: the extension goes, in this copy,
+# in every .tex and .sty (a figure input from img/ too: XAI BPER BBS 2023's GridEx, four PDFs shown as one)
+find . \( -name '*.tex' -o -name '*.sty' \) -not -path './out/*' 2>/dev/null | while read f; do perl -pi -e 's/(\\includegraphics(?:<[^>]*>)?\s*(?:\[(?:[^\]{}]|\{[^{}]*\})*\])?\{[^}]*?)\.pdf\}/$1}/g' "$f"; done
 # bitmaps whose resolution has no unit: the size pdflatex gives them (72 dpi), in an .xbb
 find . \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) -not -path './out/*' -print0 | xargs -0 python3 -I "$H/imgbb.py" || true
 find . -name '*.pdf' -not -path './out/*' | while read f; do
@@ -59,7 +60,7 @@ cat > tex/__dvi.tex <<EOF
 \\def\\dvialt@setfileX#1#2#3{\\global\\advance\\dvialt@n\\@ne\\protected@edef\\dvialt@t{\\dvialt@cur}%
 \\edef\\dvialt@f{#3}\\immediate\\write\\dvialt@out{I \\the\\dvialt@n\\space\\ifnum\\dvialt@deco=1 D\\else\\ifx\\dvialt@cur\\@empty\\ifx\\dvialt@tk\\@empty\\the\\dvialt@fig\\else D\\fi\\else\\the\\dvialt@fig\\fi\\fi\\space\\detokenize\\expandafter{\\dvialt@f}\\space|\\space\\detokenize\\expandafter{\\dvialt@t}}%
 \\special{dvisvgm:raw <g class='dvialt' data-alt='\\the\\dvialt@n'/>}\\dvialt@setfile{#1}{#2}{#3}\\gdef\\dvialt@cur{}}
-\\NewDocumentCommand\\dvialt@captionX{om}{\\protected@edef\\dvialt@t{#2}\\immediate\\write\\dvialt@out{C \\the\\dvialt@fig\\space|\\space\\detokenize\\expandafter{\\dvialt@t}}\\IfValueTF{#1}{\\dvialt@caption[#1]{#2}}{\\dvialt@caption{#2}}}
+\\NewDocumentCommand\\dvialt@captionX{om}{\\begingroup\\everyeof{\\noexpand}\\let\\input\\@@input\\protected@edef\\dvialt@t{#2}\\immediate\\write\\dvialt@out{C \\the\\dvialt@fig\\space|\\space\\detokenize\\expandafter{\\dvialt@t}}\\endgroup\\IfValueTF{#1}{\\dvialt@caption[#1]{#2}}{\\dvialt@caption{#2}}}
 \\AddToHook{env/figure/begin}{\\global\\advance\\dvialt@figs\\@ne\\global\\dvialt@fig\\dvialt@figs}
 \\AddToHook{env/figure/end}{\\global\\dvialt@fig\\z@}
 \\AddToHook{env/tikzpicture/begin}{\\let\\dvialt@tk\\@empty\\global\\advance\\dvialt@n\\@ne\\edef\\dvialt@tn{\\the\\dvialt@n}\\ifvmode\\gdef\\dvialt@pend{\\special{dvisvgm:raw <g class='dvialt' data-alt='\\dvialt@tn'/>}}\\else\\special{dvisvgm:raw <g class='dvialt' data-alt='\\dvialt@tn'/>}\\fi}
