@@ -99,7 +99,7 @@ repositories, frozen but readable.
 | `beamertheme<Preset>.sty` | the six presets, three lines each |
 | `beamercolortheme<name>.sty` | the six colour themes: palette, element colours, dark surfaces, roles |
 | `beamerfonttheme<name>.sty` | the two font themes |
-| `almabologna-background.pdf`, `almacesena-background.pdf` | the seals under the `bologna` and `cesena` options |
+| `almabologna-background.pdf`, `almacesena-background.pdf` | the seals under the `bologna` and `cesena` options; since 2.1.4, as `almabbs-background.pdf`, grey on transparency (identical on white, no white box when a viewer darkens the page) |
 | `apalike-AMS.bst` | the bibliography style, a renamed derivative of `apalike.bst` (see [the references frame](#the-references-frame) and the licence note below) |
 | `decks/` | `courses.sty` and `talks.sty`, the mechanisms every deck shares, `records.pl` (what each deck cites and reads), and the recipes in its README |
 | `bib/` | `apice.bib`, the one bibliography every deck reads, `pool.bib` the reserve (its README) |
